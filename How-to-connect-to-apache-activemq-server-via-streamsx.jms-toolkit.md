@@ -53,6 +53,27 @@ cd JmsWithXmlParse
 and adapt the etc/connections.xml file.
 Change the provider_url = "tcp://activemqserver:port" with provider_url = "tcp://<your-activemq-server>:61616"
 Save the file etc/connections.xml
+
+The SPL application uses two operators (sink and source) from streamsx.jms toolkit
+```
+// send the xml message to JMS server
+() as ToJms = JMSSink(Converted as inPort0Alias)
+{
+	param
+		connectionDocument : $connectionDoc ;
+		connection : $connection ;
+		access : $access ;
+}
+
+// receive text message from JMS server
+(stream<rstring xmlData> FromJms) = JMSSource()
+{
+	param
+		connectionDocument : $connectionDoc ;
+		connection : $connection ;
+		access : $access ;
+}
+```
 Remove old info.xml and make the SPL application.
 rm info.xml
 make
